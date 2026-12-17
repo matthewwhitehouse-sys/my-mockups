@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workday - Home</title>
+  <!-- Material Icons & Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Material+Icons+Outlined&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wd-navy: #083B66;
+      --wd-blue: #005CB9;
+      --wd-hover-blue: #004488;
+      --wd-bg: #F5F7FA;
+      --wd-card-border: #E2E8F0;
+      --wd-text-dark: #1A2B4C;
+      --wd-text-muted: #5E6E82;
+      --wd-orange: #E26B00;
+      --wd-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #E2E8F0;
+      color: var(--wd-text-dark);
+      overflow-x: hidden;
+      padding: 16px;
+    }
+
+    /* Browser Mockup Chrome */
+    .browser-window {
+      max-width: 1440px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #CBD5E1;
+    }
+
+    .browser-topbar {
+      background: #F1F5F9;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 12px;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #FF5F56; }
+    .dot-yellow { background: #FFBD2E; }
+    .dot-green { background: #27C93F; }
+
+    .browser-tabs {
+      display: flex;
+      align-items: center;
+    }
+    .tab {
+      background: #FFFFFF;
+      padding: 6px 16px 6px 12px;
+      border-radius: 6px 6px 0 0;
+      font-weight: 500;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #E2E8F0;
+      border-bottom: none;
+      color: #334155;
+    }
+    .tab-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--wd-navy);
+      color: white;
+      font-size: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .browser-address {
+      flex-grow: 1;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 4px 12px;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 450px;
+    }
+
+    /* Workday Navigation Bar */
+    .wd-nav {
+      background: #FFFFFF;
+      height: 56px;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .wd-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--wd-blue);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .logo-arc {
+      position: relative;
+      width: 28px;
+      height: 24px;
+    }
+    .logo-text {
+      font-weight: 700;
+      color: var(--wd-navy);
+      font-size: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .wd-nav-center {
+      flex: 0 1 560px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .search-input {
+      width: 100%;
+      background: #F1F5F9;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      padding: 8px 16px 8px 40px;
+      font-size: 14px;
+      outline: none;
+      transition: background 0.2s;
+    }
+    .search-input:focus {
+      background: #FFFFFF;
+      border-color: var(--wd-blue);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--wd-text-muted);
+      font-size: 18px;
+    }
+
+    .wd-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-icon-btn {
+      background: none;
+      border: none;
+      color: #334155;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+    .nav-icon-btn:hover {
+      background: #F1F5F9;
+    }
+    .badge {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: #D93025;
+      color: white;
+      font-size: 9px;
+      font-weight: 700;
+      min-width: 14px;
+      height: 14px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 2px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .avatar:hover {
+      border-color: var(--wd-blue);
+    }
+
+    /* Hero Banner Area */
+    .banner-container {
+      background-color: #EAF5FB;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .banner-illustration {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 55%;
+      height: 100%;
+      background-size: cover;
+      background-position: right center;
+      opacity: 0.95;
+      pointer-events: none;
+    }
+
+    .banner-text-content {
+      position: relative;
+      z-index: 10;
+    }
+    .banner-greeting {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--wd-navy);
+      margin-bottom: 6px;
+    }
+    .banner-sub {
+      font-size: 13px;
+      color: var(--wd-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    /* Main Dashboard Layout */
+    .dashboard-body {
+      background: var(--wd-bg);
+      padding: 24px 40px 40px 40px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+    }
+
+    /* Cards */
+    .card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1px solid var(--wd-card-border);
+      box-shadow: var(--wd-shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--wd-text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-link-edit {
+      font-size: 13px;
+      color: var(--wd-blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Awaiting Action Task List */
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .task-item:last-child {
+      border-bottom: none;
+    }
+    .task-info {
+      flex: 1;
+      padding-right: 16px;
+    }
+    .task-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--wd-text-dark);
+      margin-bottom: 4px;
+    }
+    .task-meta {
+      font-size: 12px;
+      color: var(--wd-text-muted);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-review {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: var(--wd-text-dark);
+      padding: 6px 14px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-review:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .card-footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--wd-blue);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    /* Applications Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .app-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--wd-text-dark);
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .app-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      border-color: #CBD5E1;
+    }
+    .app-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .app-label {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    /* Timely Suggestions */
+    .suggestions-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .suggestion-item {
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .suggest-icon-box {
+      font-size: 20px;
+      padding: 8px;
+      background: #F1F5F9;
+      border-radius: 8px;
+    }
+    .suggest-content h4 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .suggest-content p {
+      font-size: 12px;
+      color: var(--wd-text-muted);
+      margin-bottom: 12px;
+    }
+    .btn-action-sm {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      padding: 4px 12px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Important Dates */
+    .date-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .date-item:last-child {
+      border-bottom: none;
+    }
+    .date-badge {
+      background: #F1F5F9;
+      color: #334155;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      min-width: 62px;
+      text-align: center;
+    }
+    .date-badge.today {
+      background: #EBF5FF;
+      color: var(--wd-blue);
+    }
+    .date-details h5 {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--wd-text-dark);
+    }
+    .date-details p {
+      font-size: 11px;
+      color: var(--wd-text-muted);
+    }
+
+    /* Quick Tasks */
+    .quick-tasks-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-pill {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: var(--wd-text-dark);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.15s;
+    }
+    .btn-pill:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    /* Announcements */
+    .announcement-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .announcement-item:last-child {
+      border-bottom: none;
+    }
+    .announcement-item h5 {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 2px;
+      color: var(--wd-text-dark);
+    }
+    .announcement-item p {
+      font-size: 11px;
+      color: var(--wd-text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .dashboard-body {
+        grid-template-columns: 1fr;
+      }
+      .apps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="browser-window">
+    <!-- Browser chrome bar -->
+    <div class="browser-topbar">
+      <div class="browser-dots">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+      </div>
+      <div class="browser-tabs">
+        <div class="tab">
+          <span class="tab-icon">W</span>
+          <span id="browser-tab-title">Workday - Home</span>
+        </div>
+      </div>
+      <div class="browser-address">
+        <span class="material-icons-outlined" style="font-size:14px;">lock</span>
+        <span id="browser-url">https://wd5.workday.com/tenant/home</span>
+      </div>
+    </div>
+
+    <!-- Workday Navigation -->
+    <nav class="wd-nav">
+      <div class="wd-nav-left">
+        <button class="menu-btn">
+          <span class="material-icons-outlined">menu</span>
+          <span>MENU</span>
+        </button>
+        <div class="logo-container">
+          <svg width="24" height="24" viewBox="0 0 32 32" style="margin-top: 2px;">
+            <path d="M16 4C10.5 4 6 7.5 6 13C6 17.5 9 20.5 12 21.5C12 18.5 14 16 16 16C18 16 20 18.5 20 21.5C23 20.5 26 17.5 26 13C26 7.5 21.5 4 16 4Z" fill="#F48220"/>
+            <path d="M16 16C13.5 16 11 18 10 20.5C12 24.5 16 28 16 28C16 28 20 24.5 22 20.5C21 18 18.5 16 16 16Z" fill="#005CB9"/>
+          </svg>
+          <span class="logo-text">workday.</span>
+        </div>
+      </div>
+
+      <div class="wd-nav-center">
+        <div class="search-wrapper">
+          <span class="material-icons-outlined search-icon">search</span>
+          <input type="text" class="search-input" id="search-input" placeholder="Search for people, tasks, reports, and more">
+        </div>
+      </div>
+
+      <div class="wd-nav-right">
+        <button class="nav-icon-btn"><span class="material-icons-outlined">help_outline</span></button>
+        <button class="nav-icon-btn"><span class="material-icons-outlined">chat_bubble_outline</span></button>
+        <button class="nav-icon-btn">
+          <span class="material-icons-outlined">notifications</span>
+          <span class="badge" id="notif-badge">3</span>
+        </button>
+        <button class="nav-icon-btn">
+          <span class="material-icons-outlined">inbox</span>
+          <span class="badge" id="inbox-badge">4</span>
+        </button>
+        <img class="avatar" id="user-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=120" alt="Profile">
+      </div>
+    </nav>
+
+    <!-- Greeting Banner -->
+    <div class="banner-container">
+      <div class="banner-illustration" id="banner-illustration"></div>
+      <div class="banner-text-content">
+        <h1 class="banner-greeting" id="banner-greeting">Good morning, Sarah</h1>
+        <div class="banner-sub" id="banner-sub">
+          Thursday, December 17, 2026 • San Francisco • 64° ☀️
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-body">
+      <!-- Left Column -->
+      <div class="main-column">
+        <!-- Awaiting Your Action -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <span class="material-icons-outlined" style="color: var(--wd-blue)">assignment</span>
+              <span id="tasks-header">Awaiting Your Action (4)</span>
+            </h3>
+          </div>
+          <div id="tasks-list">
+            <!-- Dynamically populated -->
+          </div>
+          <a href="#" class="card-footer-link" id="tasks-footer">Go to My Tasks (4) <span class="material-icons-outlined" style="font-size:16px;">arrow_forward</span></a>
+        </div>
+
+        <!-- Applications Grid -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Applications</h3>
+            <a href="#" class="card-link-edit">Edit</a>
+          </div>
+          <div class="apps-grid" id="apps-container">
+            <!-- Dynamically populated -->
+          </div>
+          <a href="#" class="card-footer-link" id="apps-footer" style="margin-top: 16px;">View All Applications (14) <span class="material-icons-outlined" style="font-size:16px;">arrow_forward</span></a>
+        </div>
+
+        <!-- Timely Suggestions -->
+        <div class="card" style="border: none; padding: 0; background: transparent; box-shadow: none;">
+          <h3 class="card-title" style="margin-bottom: 12px;">Timely Suggestions</h3>
+          <div class="suggestions-container" id="suggestions-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="sidebar-column">
+        <!-- Important Dates -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Important Dates</h3>
+          </div>
+          <div id="dates-list">
+            <!-- Dynamically populated -->
+          </div>
+          <a href="#" class="card-footer-link" id="dates-footer">View Team Calendar</a>
+        </div>
+
+        <!-- Quick Tasks -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Quick Tasks</h3>
+          </div>
+          <div class="quick-tasks-grid" id="quick-tasks-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Announcements -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Announcements</h3>
+          </div>
+          <div id="announcements-list">
+            <!-- Dynamically populated -->
+          </div>
+          <a href="#" class="card-footer-link" id="announcements-footer">View All Announcements</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Embedded JSON fallback in case file fetch isn't hosted locally or CORS issues occur
+    const mockData = {
+      "tenant": "wd5.workday.com",
+      "metadata": { "title": "Workday - Home", "url": "https://wd5.workday.com/tenant/home" },
+      "user": {
+        "firstName": "Sarah",
+        "fullName": "Sarah Chen",
+        "avatarUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=120&h=120",
+        "location": "San Francisco",
+        "weather": { "temperature": "64°", "icon": "☀️" },
+        "currentDateString": "Thursday, December 17, 2026",
+        "notifications": { "count": 3 },
+        "inbox": { "count": 4 }
+      },
+      "mainContent": {
+        "awaitingYourAction": {
+          "title": "Awaiting Your Action (4)",
+          "items": [
+            { "title": "Complete Annual Performance Self-Evaluation", "context": "Inbox - 1 hour ago", "dueDate": "Due Dec 22, 2026", "actionLabel": "Review" },
+            { "title": "Approve Time Off Request: Liam Vance", "context": "Inbox - 3 hours ago", "dueDate": "2 Days (Dec 21–22)", "actionLabel": "Review" },
+            { "title": "Review 2026 Year-End Tax Documents Consent", "context": "Inbox - 1 day ago", "dueDate": "", "actionLabel": "Review" }
+          ],
+          "footer": "Go to My Tasks (4)"
+        },
+        "applications": {
+          "items": [
+            { "label": "Time", "icon": "🕒", "bg": "#E8F0FE" },
+            { "label": "Pay", "icon": "💵", "bg": "#E6F4EA" },
+            { "label": "Absence", "icon": "📅", "bg": "#FCE8E6" },
+            { "label": "Benefits", "icon": "🛡️", "bg": "#E6FCF5" },
+            { "label": "Personal Info", "icon": "🪪", "bg": "#F3F0FF" },
+            { "label": "Directory", "icon": "📊", "bg": "#EBF3FB" },
+            { "label": "Learning", "icon": "🎓", "bg": "#F8EBFD" },
+            { "label": "Expenses", "icon": "🧾", "bg": "#FCE8E6" },
+            { "label": "My Team", "icon": "👥", "bg": "#E0F7FA" },
+            { "label": "Performance", "icon": "⭐", "bg": "#FFF3E0" }
+          ],
+          "footer": "View All Applications (14)"
+        },
+        "timelySuggestions": {
+          "items": [
+            { "title": "You Have a New Payslip", "description": "December 15, 2026 pay period is available", "icon": "📝", "actionLabel": "View Payslip" },
+            { "title": "Upcoming Time Off", "description": "Approved time off starting Monday, Dec 21", "icon": "☀️", "actionLabel": "View Calendar" }
+          ]
+        }
+      },
+      "sidebar": {
+        "importantDates": {
+          "items": [
+            { "badge": "TODAY", "title": "Liam Vance", "subtitle": "Time Off (Dec 17–18)", "isToday": true },
+            { "badge": "DEC 19", "title": "Maya Lin", "subtitle": "Work Anniversary (4 Years)" },
+            { "badge": "DEC 22", "title": "Performance Self-Evaluation Due", "subtitle": "" },
+            { "badge": "DEC 25", "title": "Company Holiday", "subtitle": "Winter Break" }
+          ]
+        },
+        "quickTasks": {
+          "items": [
+            "Request Time Off", "Enter Time", "View Payslip", "Create Expense Report", "View My Team", "View Org Chart"
+          ]
+        },
+        "announcements": {
+          "items": [
+            { "title": "Year-End Payroll Schedule & Tax Information", "timestamp": "2 days ago" },
+            { "title": "Winter Holiday Office Hours & Operations", "timestamp": "5 days ago" }
+          ]
+        }
+      }
+    };
+
+    function renderMockup(data) {
+      // User & Meta
+      document.getElementById('browser-tab-title').textContent = data.metadata.title;
+      document.getElementById('browser-url').textContent = data.metadata.url;
+      document.getElementById('banner-greeting').textContent = `Good morning, ${data.user.firstName}`;
+      document.getElementById('banner-sub').textContent = `${data.user.currentDateString} • ${data.user.location} • ${data.user.weather.temperature} ${data.user.weather.icon}`;
+      document.getElementById('notif-badge').textContent = data.user.notifications.count;
+      document.getElementById('inbox-badge').textContent = data.user.inbox.count;
+      document.getElementById('user-avatar').src = data.user.avatarUrl;
+
+      // Banner Illustration background
+      document.getElementById('banner-illustration').style.backgroundImage = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' fill='none'><rect width='1200' height='160' fill='%23EAF5FB'/><path d='M0 160 C 200 120, 400 160, 600 140 C 800 120, 1000 150, 1200 130 L 1200 160 Z' fill='%23C7E6D7'/><path d='M0 160 C 150 140, 300 110, 500 125 C 700 140, 950 115, 1200 140 L 1200 160 Z' fill='%239FD2B6'/><path d='M0 160 C 100 150, 300 130, 550 145 C 800 160, 1050 135, 1200 150 L 1200 160 Z' fill='%2366B58F'/><circle cx='800' cy='90' r='45' fill='%23FFD066'/><circle cx='800' cy='90' r='35' fill='%23FFBA33'/><path d='M250 130 Q 350 150 500 120 T 750 135 T 1000 120' stroke='%23F4C257' stroke-width='4' stroke-linecap='round' stroke-dasharray='1 8'/><g fill='%23225544'><circle cx='80' cy='95' r='12'/><rect x='78' y='95' width='4' height='35'/><circle cx='130' cy='110' r='10'/><rect x='128' y='110' width='4' height='30'/><circle cx='960' cy='105' r='14'/><rect x='957' y='105' width='6' height='40'/></g></svg>")`;
+
+      // Tasks
+      const tasksList = document.getElementById('tasks-list');
+      tasksList.innerHTML = data.mainContent.awaitingYourAction.items.map(task => `
+        <div class="task-item">
+          <div class="task-info">
+            <div class="task-name">${task.title}</div>
+            <div class="task-meta">
+              <span>${task.context}</span>
+              ${task.dueDate ? `<span>•</span> <span>${task.dueDate}</span>` : ''}
+            </div>
+          </div>
+          <button class="btn-review">${task.actionLabel}</button>
+        </div>
+      `).join('');
+      document.getElementById('tasks-header').textContent = `Awaiting Your Action (${data.user.inbox.count})`;
+      document.getElementById('tasks-footer').innerHTML = `${data.mainContent.awaitingYourAction.footer} <span class="material-icons-outlined" style="font-size:16px;">arrow_forward</span>`;
+
+      // Applications
+      const appsContainer = document.getElementById('apps-container');
+      appsContainer.innerHTML = data.mainContent.applications.items.map(app => `
+        <a href="#" class="app-card">
+          <div class="app-icon" style="background: ${app.bg};">${app.icon}</div>
+          <div class="app-label">${app.label}</div>
+        </a>
+      `).join('');
+      document.getElementById('apps-footer').innerHTML = `${data.mainContent.applications.footer} <span class="material-icons-outlined" style="font-size:16px;">arrow_forward</span>`;
+
+      // Timely Suggestions
+      const suggestionsContainer = document.getElementById('suggestions-container');
+      suggestionsContainer.innerHTML = data.mainContent.timelySuggestions.items.map(s => `
+        <div class="suggestion-item card">
+          <div class="suggest-icon-box">${s.icon}</div>
+          <div class="suggest-content">
+            <h4>${s.title}</h4>
+            <p>${s.description}</p>
+            <button class="btn-action-sm">${s.actionLabel}</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Important Dates
+      const datesList = document.getElementById('dates-list');
+      datesList.innerHTML = data.sidebar.importantDates.items.map(d => `
+        <div class="date-item">
+          <div class="date-badge ${d.isToday ? 'today' : ''}">${d.badge}</div>
+          <div class="date-details">
+            <h5>${d.title}</h5>
+            ${d.subtitle ? `<p>${d.subtitle}</p>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      // Quick Tasks
+      const quickTasksContainer = document.getElementById('quick-tasks-container');
+      quickTasksContainer.innerHTML = data.sidebar.quickTasks.items.map(task => `
+        <a href="#" class="btn-pill">${task}</a>
+      `).join('');
+
+      // Announcements
+      const announcementsList = document.getElementById('announcements-list');
+      announcementsList.innerHTML = data.sidebar.announcements.items.map(ann => `
+        <div class="announcement-item">
+          <h5>${ann.title}</h5>
+          <p>${ann.timestamp}</p>
+        </div>
+      `).join('');
+    }
+
+    // Try loading dynamic JSON, otherwise fall back to embedded data
+    fetch('./workday-mockup.json')
+      .then(res => res.json())
+      .then(data => renderMockup(data))
+      .catch(() => renderMockup(mockData));
+  </script>
+</body>
+</html>
