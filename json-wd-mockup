@@ -1,0 +1,184 @@
+{
+  "tenant": "wd5.workday.com",
+  "environment": "Production",
+  "metadata": {
+    "title": "Workday - Home",
+    "url": "https://wd5.workday.com/tenant/home",
+    "locale": "en-US",
+    "lastUpdated": "2026-12-17T09:00:00Z"
+  },
+  "user": {
+    "firstName": "Sarah",
+    "lastName": "Chen",
+    "fullName": "Sarah Chen",
+    "avatarUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=120&h=120",
+    "location": "San Francisco",
+    "weather": {
+      "temperature": "64°",
+      "condition": "Sunny",
+      "icon": "☀️"
+    },
+    "currentDateString": "Thursday, December 17, 2026",
+    "notifications": {
+      "count": 3,
+      "unread": true
+    },
+    "inbox": {
+      "count": 4,
+      "unread": true
+    }
+  },
+  "navigation": {
+    "menuLabel": "MENU",
+    "searchPlaceholder": "Search for people, tasks, reports, and more",
+    "actions": [
+      { "id": "help", "icon": "help_outline", "label": "Help" },
+      { "id": "chat", "icon": "chat_bubble_outline", "label": "Chat" },
+      { "id": "notifications", "icon": "notifications_none", "badge": 3 },
+      { "id": "inbox", "icon": "mail_outline", "badge": 4 }
+    ]
+  },
+  "banner": {
+    "greeting": "Good morning, Sarah",
+    "subtext": "Thursday, December 17, 2026 • San Francisco • 64° ☀️",
+    "theme": "workday-today-landscape",
+    "illustrationUrl": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' fill='none'><rect width='1200' height='160' fill='%23EAF5FB'/><path d='M0 160 C 200 120, 400 160, 600 140 C 800 120, 1000 150, 1200 130 L 1200 160 Z' fill='%23C7E6D7'/><path d='M0 160 C 150 140, 300 110, 500 125 C 700 140, 950 115, 1200 140 L 1200 160 Z' fill='%239FD2B6'/><path d='M0 160 C 100 150, 300 130, 550 145 C 800 160, 1050 135, 1200 150 L 1200 160 Z' fill='%2366B58F'/><circle cx='800' cy='90' r='45' fill='%23FFD066'/><circle cx='800' cy='90' r='35' fill='%23FFBA33'/><path d='M250 130 Q 350 150 500 120 T 750 135 T 1000 120' stroke='%23F4C257' stroke-width='4' stroke-linecap='round' stroke-dasharray='1 8'/><g fill='%23225544'><circle cx='80' cy='95' r='12'/><rect x='78' y='95' width='4' height='35'/><circle cx='130' cy='110' r='10'/><rect x='128' y='110' width='4' height='30'/><circle cx='960' cy='105' r='14'/><rect x='957' y='105' width='6' height='40'/></g></svg>"
+  },
+  "mainContent": {
+    "awaitingYourAction": {
+      "title": "Awaiting Your Action",
+      "totalCount": 4,
+      "items": [
+        {
+          "id": "task_01",
+          "title": "Complete Annual Performance Self-Evaluation",
+          "context": "Inbox - 1 hour ago",
+          "dueDate": "Due Dec 22, 2026",
+          "actionLabel": "Review",
+          "actionUrl": "#/task/performance-self-eval"
+        },
+        {
+          "id": "task_02",
+          "title": "Approve Time Off Request: Liam Vance",
+          "context": "Inbox - 3 hours ago",
+          "dueDate": "2 Days (Dec 21–22)",
+          "actionLabel": "Review",
+          "actionUrl": "#/task/approve-time-off-liam"
+        },
+        {
+          "id": "task_03",
+          "title": "Review 2026 Year-End Tax Documents Consent",
+          "context": "Inbox - 1 day ago",
+          "dueDate": null,
+          "actionLabel": "Review",
+          "actionUrl": "#/task/tax-documents-consent"
+        }
+      ],
+      "footer": {
+        "label": "Go to My Tasks (4)",
+        "url": "#/tasks"
+      }
+    },
+    "applications": {
+      "title": "Applications",
+      "editable": true,
+      "editLabel": "Edit",
+      "items": [
+        { "id": "time", "label": "Time", "icon": "🕒", "color": "#1A73E8", "bg": "#E8F0FE" },
+        { "id": "pay", "label": "Pay", "icon": "💵", "color": "#1E8E3E", "bg": "#E6F4EA" },
+        { "id": "absence", "label": "Absence", "icon": "📅", "color": "#D93025", "bg": "#FCE8E6" },
+        { "id": "benefits", "label": "Benefits", "icon": "🛡️", "color": "#12B886", "bg": "#E6FCF5" },
+        { "id": "personal_info", "label": "Personal Information", "icon": "🪪", "color": "#7048E8", "bg": "#F3F0FF" },
+        { "id": "directory", "label": "Directory", "icon": "📊", "color": "#15457A", "bg": "#EBF3FB" },
+        { "id": "learning", "label": "Learning", "icon": "🎓", "color": "#9C27B0", "bg": "#F8EBFD" },
+        { "id": "expenses", "label": "Expenses", "icon": "🧾", "color": "#E91E63", "bg": "#FCE8E6" },
+        { "id": "my_team", "label": "My Team", "icon": "👥", "color": "#00A8CC", "bg": "#E0F7FA" },
+        { "id": "performance", "label": "Performance", "icon": "⭐", "color": "#FF9800", "bg": "#FFF3E0" }
+      ],
+      "footer": {
+        "label": "View All Applications (14)",
+        "url": "#/apps"
+      }
+    },
+    "timelySuggestions": {
+      "title": "Timely Suggestions",
+      "items": [
+        {
+          "id": "suggest_payslip",
+          "title": "You Have a New Payslip",
+          "description": "December 15, 2026 pay period is available",
+          "icon": "📝",
+          "actionLabel": "View Payslip",
+          "actionUrl": "#/pay/payslips/latest"
+        },
+        {
+          "id": "suggest_timeoff",
+          "title": "Upcoming Time Off",
+          "description": "Approved time off starting Monday, Dec 21",
+          "icon": "☀️",
+          "actionLabel": "View Calendar",
+          "actionUrl": "#/absence/calendar"
+        }
+      ]
+    }
+  },
+  "sidebar": {
+    "importantDates": {
+      "title": "Important Dates",
+      "items": [
+        {
+          "badge": "TODAY",
+          "title": "Liam Vance",
+          "subtitle": "Time Off (Dec 17–18)"
+        },
+        {
+          "badge": "DEC 19",
+          "title": "Maya Lin",
+          "subtitle": "Work Anniversary (4 Years)"
+        },
+        {
+          "badge": "DEC 22",
+          "title": "Performance Self-Evaluation Due",
+          "subtitle": ""
+        },
+        {
+          "badge": "DEC 25",
+          "title": "Company Holiday",
+          "subtitle": "Winter Break"
+        }
+      ],
+      "footer": {
+        "label": "View Team Calendar",
+        "url": "#/team-calendar"
+      }
+    },
+    "quickTasks": {
+      "title": "Quick Tasks",
+      "items": [
+        { "label": "Request Time Off", "url": "#/request-time-off" },
+        { "label": "Enter Time", "url": "#/enter-time" },
+        { "label": "View Payslip", "url": "#/view-payslip" },
+        { "label": "Create Expense Report", "url": "#/create-expense" },
+        { "label": "View My Team", "url": "#/view-my-team" },
+        { "label": "View Org Chart", "url": "#/view-org-chart" }
+      ]
+    },
+    "announcements": {
+      "title": "Announcements",
+      "items": [
+        {
+          "title": "Year-End Payroll Schedule & Tax Information",
+          "timestamp": "2 days ago"
+        },
+        {
+          "title": "Winter Holiday Office Hours & Operations",
+          "timestamp": "5 days ago"
+        }
+      ],
+      "footer": {
+        "label": "View All Announcements",
+        "url": "#/announcements"
+      }
+    }
+  }
+}
